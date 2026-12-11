@@ -255,7 +255,7 @@
     }
 
     /* ==========================================================================
-       3. MANCHETE PRINCIPAL & MOLDURAS DE FOTOS EDITORIAIS
+       3. MANCHETE PRINCIPAL & MOLDURAS DE FOTOS EDITORIAIS (SEM CORTES!)
        ========================================================================== */
     .headline-section {
       text-align: center;
@@ -294,13 +294,18 @@
       margin: 0 auto;
     }
 
-    /* Moldura estilo foto de jornal */
+    /* Moldura estilo foto de jornal ajustada para não cortar retratos */
     .news-photo-frame {
       background-color: #FFFFFF;
       border: 2px solid var(--border-ink);
       padding: 10px 10px 12px;
       box-shadow: 5px 5px 0px rgba(26, 26, 26, 0.15);
-      margin: 24px 0;
+      margin: 24px auto;
+      max-width: 520px; /* Proporção perfeita para foto vertical sem cortar nada */
+    }
+
+    .news-photo-frame.wide-frame {
+      max-width: 720px;
     }
 
     .news-photo-wrapper {
@@ -309,14 +314,38 @@
       overflow: hidden;
       background-color: var(--paper-tint);
       border: 1px solid rgba(26, 26, 26, 0.25);
+      cursor: pointer;
     }
 
     .news-photo-wrapper img {
       display: block;
       width: 100%;
-      max-height: 500px;
-      object-fit: cover;
-      filter: contrast(1.03);
+      height: auto;          /* Altura proporcional automática: ZERO cortes! */
+      max-height: 640px;
+      object-fit: contain;
+      transition: filter 0.5s ease;
+    }
+
+    /* Efeito de impressão jornalística leve (ao clicar revela as cores 100% vivas) */
+    .news-photo-wrapper.newsprint-tint img {
+      filter: grayscale(35%) sepia(18%) contrast(1.08);
+    }
+
+    .news-photo-wrapper.newsprint-tint.color-revealed img {
+      filter: grayscale(0%) sepia(0%) contrast(1.02);
+    }
+
+    .photo-hint-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(26, 26, 26, 0.78);
+      color: #FAF8F3;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
     }
 
     .photo-fallback {
@@ -345,7 +374,7 @@
       gap: 6px;
       padding-top: 10px;
       font-family: 'Courier Prime', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
     }
 
@@ -473,7 +502,6 @@
 
     .sidebar-list {
       list-style: none;
-      space-y: 12px;
     }
 
     .sidebar-list li {
@@ -659,7 +687,10 @@
       font-family: 'Courier Prime', monospace;
       font-size: 0.78rem;
       color: var(--ink-muted);
-      space-y: 8px;
+    }
+
+    .newspaper-footer p {
+      margin-bottom: 6px;
     }
 
     .reset-link {
@@ -703,7 +734,7 @@
 </head>
 <body>
 
-  <!-- Elemento de áudio HTML5: basta colocar um arquivo 'musica.mp3' na mesma pasta -->
+  <!-- Elemento de áudio HTML5: toca 'musica.mp3' -->
   <audio id="bg-music" loop preload="auto" src="musica.mp3"></audio>
 
   <div class="newspaper-sheet">
@@ -737,9 +768,9 @@
       <div class="audio-info">
         <div id="vinyl-disc" class="vinyl-icon" aria-hidden="true">♪</div>
         <div>
-          <span class="audio-label-top">Trilha Sonora da Edição</span>
+          <span class="audio-label-top">Plantão Urgente & Trilha Sonora</span>
           <div class="audio-title" id="audio-status-text">
-            Serenata Especial para Ises Dias
+            Edição em Áudio para Ises Dias
           </div>
         </div>
       </div>
@@ -749,13 +780,13 @@
           <span></span><span></span><span></span><span></span>
         </div>
         <button id="music-toggle-btn" class="btn-play-music" onclick="toggleMusic()">
-          ▶ Tocar Música Especial
+          ▶ Ouvir Edição Especial
         </button>
       </div>
     </section>
 
     <!-- ======================================================================
-         3. MANCHETE DE CAPA & FOTO 1
+         3. MANCHETE DE CAPA & FOTO 1 (ENQUADRAMENTO COMPLETO)
          ====================================================================== -->
     <main>
       <section class="headline-section">
@@ -768,14 +799,20 @@
         </p>
       </section>
 
-      <!-- Foto 1 com fallback elegante caso 'foto1.jpg' ainda não esteja na pasta -->
+      <!-- Foto 1 com enquadramento retrato completo + toque para revelar cores vivas -->
       <figure class="news-photo-frame">
-        <div class="news-photo-wrapper" id="photo1-container">
+        <div
+          class="news-photo-wrapper newsprint-tint"
+          id="photo1-container"
+          onclick="this.classList.toggle('color-revealed')"
+          title="Toque na foto para alternar entre o filtro jornal e as cores originais"
+        >
           <img
-            src="foto1.jpg"
+            src="foto1.jpeg"
             alt="Foto 1: A aniversariante mais linda do mundo"
-            onerror="handleImageFallback(this, 'foto1.jpg', 'Foto Principal de Capa')"
+            onerror="handleImageFallback(this, 'foto1.jpeg', 'Foto Principal de Capa')"
           />
+          <span class="photo-hint-badge">Toque para revelar cor</span>
         </div>
         <figcaption class="photo-caption">
           <span><strong>Foto 1:</strong> A aniversariante mais linda do mundo.</span>
@@ -842,12 +879,12 @@
            5. SEGUNDA FOTO EM DESTAQUE
            ==================================================================== -->
       <section class="second-photo-section">
-        <figure class="news-photo-frame">
+        <figure class="news-photo-frame wide-frame">
           <div class="news-photo-wrapper" id="photo2-container">
             <img
-              src="foto2.jpg"
+              src="foto2.jpeg"
               alt="Foto 2: Momentos que valem mais que qualquer manchete"
-              onerror="handleImageFallback(this, 'foto2.jpg', 'Registro Especial do Casal')"
+              onerror="handleImageFallback(this, 'foto2.jpeg', 'Registro Especial do Casal')"
             />
           </div>
           <figcaption class="photo-caption">
@@ -866,7 +903,7 @@
             <span class="vouchers-subtitle">✂️ Recorte ou Clique para Ativar</span>
             <h2 class="vouchers-title">Cupons Exclusivos da Aniversariante</h2>
           </div>
-          <span class="font-mono-news text-xs font-bold uppercase" style="color: var(--ink-muted);">
+          <span style="font-family: 'Courier Prime', monospace; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted);">
             Sem data de validade • Uso imediato
           </span>
         </div>
@@ -945,7 +982,7 @@
 
   <script>
     /* ========================================================================
-       1. FALLBACK ELEGANTE PARA AS FOTOS (foto1.jpg e foto2.jpg)
+       1. FALLBACK ELEGANTE PARA AS FOTOS
        ======================================================================== */
     function handleImageFallback(imgElement, fileName, label) {
       const container = imgElement.parentElement;
@@ -980,49 +1017,28 @@
     let audioCtx = null;
     let synthTimer = null;
 
-    // Melodia suave de caixinha de música ("Parabéns" / tema romântico) via Web Audio API
-    // Acionada automaticamente se 'musica.mp3' ainda não existir na pasta
     const melodyNotes = [
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 293.66, dur: 0.70 }, // D4
-      { freq: 261.63, dur: 0.70 }, // C4
-      { freq: 349.23, dur: 0.70 }, // F4
-      { freq: 329.63, dur: 1.20 }, // E4
-
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 293.66, dur: 0.70 }, // D4
-      { freq: 261.63, dur: 0.70 }, // C4
-      { freq: 392.00, dur: 0.70 }, // G4
-      { freq: 349.23, dur: 1.20 }, // F4
-
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 261.63, dur: 0.35 }, // C4
-      { freq: 523.25, dur: 0.70 }, // C5
-      { freq: 440.00, dur: 0.70 }, // A4
-      { freq: 349.23, dur: 0.65 }, // F4
-      { freq: 329.63, dur: 0.65 }, // E4
-      { freq: 293.66, dur: 1.20 }, // D4
-
-      { freq: 466.16, dur: 0.35 }, // Bb4
-      { freq: 466.16, dur: 0.35 }, // Bb4
-      { freq: 440.00, dur: 0.70 }, // A4
-      { freq: 349.23, dur: 0.70 }, // F4
-      { freq: 392.00, dur: 0.70 }, // G4
-      { freq: 349.23, dur: 1.40 }  // F4
+      { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.35 },
+      { freq: 293.66, dur: 0.70 }, { freq: 261.63, dur: 0.70 },
+      { freq: 349.23, dur: 0.70 }, { freq: 329.63, dur: 1.20 },
+      { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.35 },
+      { freq: 293.66, dur: 0.70 }, { freq: 261.63, dur: 0.70 },
+      { freq: 392.00, dur: 0.70 }, { freq: 349.23, dur: 1.20 },
+      { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.35 },
+      { freq: 523.25, dur: 0.70 }, { freq: 440.00, dur: 0.70 },
+      { freq: 349.23, dur: 0.65 }, { freq: 329.63, dur: 0.65 },
+      { freq: 293.66, dur: 1.20 }, { freq: 466.16, dur: 0.35 },
+      { freq: 466.16, dur: 0.35 }, { freq: 440.00, dur: 0.70 },
+      { freq: 349.23, dur: 0.70 }, { freq: 392.00, dur: 0.70 },
+      { freq: 349.23, dur: 1.40 }
     ];
 
     let noteIndex = 0;
 
     function startSynthMusicBox() {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) {
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
 
       usingSynthFallback = true;
       noteIndex = 0;
@@ -1032,14 +1048,12 @@
 
         const note = melodyNotes[noteIndex];
         const now = audioCtx.currentTime;
-
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
         osc.type = 'sine';
         osc.frequency.setValueAtTime(note.freq, now);
 
-        // Envelope suave de caixinha de música
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + note.dur * 1.15);
@@ -1067,17 +1081,17 @@
     function updatePlayerUI(playing, isFallback = false) {
       isPlaying = playing;
       if (playing) {
-        playBtn.innerHTML = '⏸ Pausar Música';
+        playBtn.innerHTML = '⏸ Pausar Áudio';
         soundBars.classList.add('playing');
         vinylDisc.classList.add('vinyl-spinning');
         statusText.textContent = isFallback
           ? 'Caixinha de Música Especial • Tocando agora'
-          : 'Serenata Especial para Ises Dias • Tocando agora';
+          : 'Plantão Amoroso • Tocando agora';
       } else {
-        playBtn.innerHTML = '▶ Tocar Música Especial';
+        playBtn.innerHTML = '▶ Ouvir Edição Especial';
         soundBars.classList.remove('playing');
         vinylDisc.classList.remove('vinyl-spinning');
-        statusText.textContent = 'Serenata Especial para Ises Dias';
+        statusText.textContent = 'Edição em Áudio para Ises Dias';
       }
     }
 
@@ -1089,7 +1103,6 @@
         return;
       }
 
-      // Tenta tocar 'musica.mp3'; se não houver arquivo MP3, aciona a caixinha de música automática
       const playPromise = audioEl.play();
       if (playPromise !== undefined) {
         playPromise
@@ -1123,9 +1136,7 @@
     function saveRedeemedList(list) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {
-        // Ignora caso o navegador bloqueie storage
-      }
+      } catch (e) {}
     }
 
     function applyStampedVisual(actionContainer) {
@@ -1154,9 +1165,7 @@
         const card = document.querySelector(`.coupon-card[data-voucher-id="${id}"]`);
         if (card) {
           const actionContainer = card.querySelector('.coupon-action');
-          if (actionContainer) {
-            applyStampedVisual(actionContainer);
-          }
+          if (actionContainer) applyStampedVisual(actionContainer);
         }
       });
     }
@@ -1180,7 +1189,7 @@
     }
 
     /* ========================================================================
-       4. EXPLOSÃO DE CONFETES (BORDÔ & DOURADO EDITORIAL)
+       4. EXPLOSÃO DE CONFETES
        ======================================================================== */
     function launchConfetti(event) {
       const palette = ['#9E2A2B', '#B8860B', '#D4AF37', '#1A1A1A', '#C85A53'];
@@ -1207,7 +1216,6 @@
       }
     }
 
-    // Restaura o estado dos cupons já resgatados ao carregar a página
     document.addEventListener('DOMContentLoaded', restoreSavedCoupons);
   </script>
 </body>
