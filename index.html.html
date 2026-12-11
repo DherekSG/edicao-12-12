@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Diário Oficial do Nosso Amor • Edição Especial Ises Dias</title>
+
+  <!-- Fontes Clássicas Editoriais e Máquina de Escrever -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIÁVEIS DE DESIGN & PALETA EDITORIAL VINTAGE
+       ========================================================================== */
+    :root {
+      --paper-bg: #F4F1EA;
+      --paper-card: #FAF8F3;
+      --paper-tint: #EBE6DA;
+      --ink-primary: #1A1A1A;
+      --ink-muted: #4A4741;
+      --accent-burgundy: #9E2A2B;
+      --accent-burgundy-dark: #7A1E1F;
+      --accent-gold: #B8860B;
+      --border-ink: #1A1A1A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      /* Textura sutil de papel jornal */
+      background-image:
+        radial-gradient(rgba(26, 26, 26, 0.045) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.02) 1px, transparent 1px);
+      background-size: 22px 22px, 100% 32px;
+    }
+
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-serif-body { font-family: 'Lora', Georgia, serif; }
+    .font-mono-news { font-family: 'Courier Prime', monospace; }
+
+    /* Container Principal do Jornal */
+    .newspaper-sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .newspaper-sheet {
+        padding: 36px 32px 64px;
+      }
+    }
+
+    /* ==========================================================================
+       1. CABEÇALHO / MASTHEAD DO JORNAL
+       ========================================================================== */
+    .masthead {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-ink);
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2.15rem, 6.2vw, 4.1rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      padding: 18px 0 14px;
+    }
+
+    .masthead-subbar {
+      border-top: 4px double var(--border-ink);
+      border-bottom: 4px double var(--border-ink);
+      background-color: var(--paper-tint);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 24px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-burgundy);
+    }
+
+    /* ==========================================================================
+       2. PLAYER DE ÁUDIO EDITORIAL ("TRILHA SONORA DA EDIÇÃO")
+       ========================================================================== */
+    .audio-banner {
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--ink-primary);
+      padding: 14px 18px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .audio-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .audio-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vinyl-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      color: var(--paper-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--accent-burgundy);
+      font-size: 1.1rem;
+    }
+
+    .vinyl-spinning {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .audio-label-top {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-burgundy);
+      display: block;
+    }
+
+    .audio-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-primary);
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-play-music {
+      background-color: var(--accent-burgundy);
+      color: #FFFFFF;
+      border: 2px solid var(--ink-primary);
+      padding: 10px 18px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      width: 100%;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .btn-play-music {
+        width: auto;
+      }
+    }
+
+    .btn-play-music:hover {
+      background-color: var(--accent-burgundy-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-play-music:active {
+      transform: translateY(1px);
+    }
+
+    /* Barras de equalizador animadas */
+    .sound-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      width: 18px;
+    }
+
+    .sound-bars span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background-color: var(--accent-burgundy);
+      transition: height 0.2s ease;
+    }
+
+    .sound-bars.playing span:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite alternate; }
+    .sound-bars.playing span:nth-child(2) { animation: eqBar 0.5s ease-in-out 0.15s infinite alternate; }
+    .sound-bars.playing span:nth-child(3) { animation: eqBar 0.8s ease-in-out 0.3s infinite alternate; }
+    .sound-bars.playing span:nth-child(4) { animation: eqBar 0.6s ease-in-out 0.1s infinite alternate; }
+
+    @keyframes eqBar {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    /* ==========================================================================
+       3. MANCHETE PRINCIPAL & MOLDURAS DE FOTOS EDITORIAIS
+       ========================================================================== */
+    .headline-section {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .kicker-tag {
+      display: inline-block;
+      background-color: var(--ink-primary);
+      color: var(--paper-bg);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
+    .main-headline {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.85rem, 4.8vw, 3.2rem);
+      line-height: 1.12;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .sub-headline {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--ink-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Moldura estilo foto de jornal */
+    .news-photo-frame {
+      background-color: #FFFFFF;
+      border: 2px solid var(--border-ink);
+      padding: 10px 10px 12px;
+      box-shadow: 5px 5px 0px rgba(26, 26, 26, 0.15);
+      margin: 24px 0;
+    }
+
+    .news-photo-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--paper-tint);
+      border: 1px solid rgba(26, 26, 26, 0.25);
+    }
+
+    .news-photo-wrapper img {
+      display: block;
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+      filter: contrast(1.03);
+    }
+
+    .photo-fallback {
+      min-height: 290px;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        #EBE6DA,
+        #EBE6DA 12px,
+        #E2DCD0 12px,
+        #E2DCD0 24px
+      );
+      color: var(--ink-primary);
+    }
+
+    .photo-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .photo-caption strong {
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       4. CRÔNICA / CARTA EDITORIAL COM CAPITULAR & PULL-QUOTE
+       ========================================================================== */
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border-ink);
+    }
+
+    @media (min-width: 768px) {
+      .article-layout {
+        grid-template-columns: 2.1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .byline {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-burgundy);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.25);
+    }
+
+    .chronicle-text p {
+      font-size: 1.08rem;
+      margin-bottom: 18px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* Letra Capitular Clássica */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 4.3rem;
+      line-height: 0.82;
+      padding-right: 12px;
+      padding-top: 4px;
+      color: var(--accent-burgundy);
+    }
+
+    /* Citação em Destaque (Pull Quote) */
+    .pull-quote {
+      margin: 26px 0;
+      padding: 18px 22px;
+      border-top: 3px solid var(--accent-burgundy);
+      border-bottom: 3px solid var(--accent-burgundy);
+      background-color: var(--paper-card);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.32rem;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      text-align: center;
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Courier Prime', monospace;
+      font-style: normal;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-burgundy);
+    }
+
+    .signature-box {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-ink);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Coluna Lateral (Sidebar Editorial) */
+    .sidebar-box {
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      padding: 20px;
+      align-self: start;
+    }
+
+    .sidebar-badge {
+      display: inline-block;
+      background-color: var(--accent-burgundy);
+      color: #FFFFFF;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.25);
+    }
+
+    .sidebar-list {
+      list-style: none;
+      space-y: 12px;
+    }
+
+    .sidebar-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .sidebar-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--accent-burgundy);
+      font-weight: bold;
+    }
+
+    .sidebar-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-ink);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       5. SEGUNDA FOTO EM DESTAQUE
+       ========================================================================== */
+    .second-photo-section {
+      margin: 36px 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(26, 26, 26, 0.3);
+    }
+
+    /* ==========================================================================
+       6. CUPONS RECORTÁVEIS INTERATIVOS
+       ========================================================================== */
+    .vouchers-section {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 4px double var(--border-ink);
+    }
+
+    .vouchers-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .vouchers-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .vouchers-subtitle {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-burgundy);
+    }
+
+    .vouchers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .vouchers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .coupon-card {
+      background-color: var(--paper-card);
+      border: 2.5px dashed var(--border-ink);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .coupon-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0px rgba(26, 26, 26, 0.14);
+    }
+
+    .coupon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-burgundy);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.2);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .coupon-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .coupon-desc {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .btn-redeem {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--ink-primary);
+      color: var(--paper-bg);
+      border: 2px solid var(--ink-primary);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-redeem:hover {
+      background-color: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #FFFFFF;
+    }
+
+    /* Carimbo de Resgatado */
+    .stamped-seal {
+      width: 100%;
+      padding: 10px 12px;
+      border: 3px solid var(--accent-burgundy);
+      color: var(--accent-burgundy);
+      background-color: rgba(158, 42, 43, 0.08);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transform: rotate(-2deg);
+      animation: stampPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.7) rotate(-10deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RODAPÉ EDITORIAL & CONFETES
+       ========================================================================== */
+    .newspaper-footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border-ink);
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      space-y: 8px;
+    }
+
+    .reset-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: none;
+      border: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    .reset-link:hover {
+      opacity: 1;
+      color: var(--accent-burgundy);
+    }
+
+    .confetti-bit {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiDrop 2.2s ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) rotate(680deg) scale(0.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Elemento de áudio HTML5: basta colocar um arquivo 'musica.mp3' na mesma pasta -->
+  <audio id="bg-music" loop preload="auto" src="musica.mp3"></audio>
+
+  <div class="newspaper-sheet">
+
+    <!-- ======================================================================
+         1. CABEÇALHO DO JORNAL (MASTHEAD)
+         ====================================================================== -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>Edição Extra • Nº 01</span>
+        <span>12 de Dezembro de 2026</span>
+        <span>Tiragem: 1 Exemplar Único</span>
+      </div>
+
+      <h1 class="masthead-title">
+        O Diário Oficial do Nosso Amor
+      </h1>
+
+      <div class="masthead-subbar">
+        <span>★ Edição Especial de Aniversário</span>
+        <span>•</span>
+        <span>Dedicado Exclusivamente à Ises Dias</span>
+        <span>★</span>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. PLAYER DE MÚSICA EDITORIAL
+         ====================================================================== -->
+    <section class="audio-banner" aria-label="Trilha Sonora da Edição">
+      <div class="audio-info">
+        <div id="vinyl-disc" class="vinyl-icon" aria-hidden="true">♪</div>
+        <div>
+          <span class="audio-label-top">Trilha Sonora da Edição</span>
+          <div class="audio-title" id="audio-status-text">
+            Serenata Especial para Ises Dias
+          </div>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <div id="sound-bars" class="sound-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button id="music-toggle-btn" class="btn-play-music" onclick="toggleMusic()">
+          ▶ Tocar Música Especial
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MANCHETE DE CAPA & FOTO 1
+         ====================================================================== -->
+    <main>
+      <section class="headline-section">
+        <span class="kicker-tag">Furo de Reportagem • Exclusivo</span>
+        <h2 class="main-headline">
+          A Mulher Mais Incrível do Mundo Celebra Mais Um Ano Hoje
+        </h2>
+        <p class="sub-headline">
+          Fontes oficiais (e completamente apaixonadas) confirmam: Ises Dias segue imbatível no quesito beleza, força, bom humor e parceria.
+        </p>
+      </section>
+
+      <!-- Foto 1 com fallback elegante caso 'foto1.jpg' ainda não esteja na pasta -->
+      <figure class="news-photo-frame">
+        <div class="news-photo-wrapper" id="photo1-container">
+          <img
+            src="foto1.jpg"
+            alt="Foto 1: A aniversariante mais linda do mundo"
+            onerror="handleImageFallback(this, 'foto1.jpg', 'Foto Principal de Capa')"
+          />
+        </div>
+        <figcaption class="photo-caption">
+          <span><strong>Foto 1:</strong> A aniversariante mais linda do mundo.</span>
+          <span>Arquivo Pessoal • 12/12/2026</span>
+        </figcaption>
+      </figure>
+
+      <!-- ====================================================================
+           4. CRÔNICA DE ANIVERSÁRIO (ROMÂNTICA, ALEGRE & BEM-HUMORADA)
+           ==================================================================== -->
+      <section class="article-layout">
+        <article class="chronicle-text">
+          <div class="byline">
+            Por: Seu Marido, Maior Fã e Repórter Especial • Redação do Coração
+          </div>
+
+          <p class="drop-cap">
+            Atenção, leitores: interrompemos toda a programação normal deste dia 12 de dezembro para noticiar o evento mais importante do ano — o aniversário da mulher que transformou a minha vida de cabeça para baixo (no melhor sentido possível), a minha querida <strong>Ises Dias</strong>.
+          </p>
+
+          <p>
+            Se existisse um prêmio Nobel para quem consegue manter a postura, o sorriso lindo e o senso de humor afiado mesmo nos dias mais corridos, você já teria uma prateleira inteira em casa. Admiro profundamente a sua força, o seu jeito único de enxergar o mundo e essa capacidade incrível de fazer qualquer ambiente ficar mais leve só por estar nele.
+          </p>
+
+          <blockquote class="pull-quote">
+            “Entre todas as notícias boas que a vida já me deu, dividir os meus dias com você continua sendo a maior manchete da minha história.”
+            <cite>— Trecho Oficial desta Edição</cite>
+          </blockquote>
+
+          <p>
+            Não importa se estamos comemorando grandes conquistas ou rindo de alguma besteira dentro de casa: estar ao seu lado faz qualquer momento valer a pena. Obrigado por ser minha parceira de todas as horas, minha melhor amiga, minha conselheira oficial (mesmo quando você avisa <em>“eu te disse”</em> com toda razão) e o amor da minha vida.
+          </p>
+
+          <p>
+            Que este novo ciclo venha recheado de saúde, paz, sonhos realizados e muitos motivos para celebrar. Os nossos melhores capítulos ainda estão sendo escritos — e eu mal posso esperar para viver cada um deles com você. Feliz aniversário, meu amor!
+          </p>
+
+          <div class="signature-box">
+            Com todo o meu amor, hoje e sempre, <br />
+            Seu eterno admirador. ❤️
+          </div>
+        </article>
+
+        <!-- Box Lateral Editorial -->
+        <aside class="sidebar-box">
+          <span class="sidebar-badge">Dossiê Especial</span>
+          <h3 class="sidebar-title">
+            5 Motivos Pelos Quais Ises Merece Todas as Homenagens
+          </h3>
+          <ul class="sidebar-list">
+            <li><strong>Sorriso de Capa:</strong> Capaz de melhorar instantaneamente qualquer dia difícil.</li>
+            <li><strong>Parceria de Ouro:</strong> Está junto em todos os momentos, faça chuva ou faça sol.</li>
+            <li><strong>Humor Impecável:</strong> Rir com você continua sendo o meu programa favorito.</li>
+            <li><strong>Coração Gigante:</strong> Cuida de quem ama com um carinho que não cabe no peito.</li>
+            <li><strong>Insubstituível:</strong> Simplesmente a melhor escolha que eu já fiz na vida.</li>
+          </ul>
+          <div class="sidebar-footer">
+            Veredito da Redação: 100% Aprovada.
+          </div>
+        </aside>
+      </section>
+
+      <!-- ====================================================================
+           5. SEGUNDA FOTO EM DESTAQUE
+           ==================================================================== -->
+      <section class="second-photo-section">
+        <figure class="news-photo-frame">
+          <div class="news-photo-wrapper" id="photo2-container">
+            <img
+              src="foto2.jpg"
+              alt="Foto 2: Momentos que valem mais que qualquer manchete"
+              onerror="handleImageFallback(this, 'foto2.jpg', 'Registro Especial do Casal')"
+            />
+          </div>
+          <figcaption class="photo-caption">
+            <span><strong>Foto 2:</strong> Momentos que valem mais que qualquer manchete.</span>
+            <span>Edição Comemorativa</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ====================================================================
+           6. CUPONS EXCLUSIVOS DA ANIVERSARIANTE (3 VALES INTERATIVOS)
+           ==================================================================== -->
+      <section class="vouchers-section" id="cupons">
+        <div class="vouchers-header">
+          <div>
+            <span class="vouchers-subtitle">✂️ Recorte ou Clique para Ativar</span>
+            <h2 class="vouchers-title">Cupons Exclusivos da Aniversariante</h2>
+          </div>
+          <span class="font-mono-news text-xs font-bold uppercase" style="color: var(--ink-muted);">
+            Sem data de validade • Uso imediato
+          </span>
+        </div>
+
+        <div class="vouchers-grid">
+          <!-- Voucher 1 -->
+          <div class="coupon-card" data-voucher-id="dia-de-rainha">
+            <div>
+              <div class="coupon-top">
+                <span>Cupom Nº 01</span>
+                <span>✂️ Vale Oficial</span>
+              </div>
+              <h3 class="coupon-name">Dia de Rainha</h3>
+              <p class="coupon-desc">
+                100% livre de louça, limpeza e tarefas da casa hoje. Você descansa e eu assumo o comando de tudo!
+              </p>
+            </div>
+            <div class="coupon-action">
+              <button class="btn-redeem" onclick="redeemCoupon('dia-de-rainha', this, event)">
+                Resgatar Cupom
+              </button>
+            </div>
+          </div>
+
+          <!-- Voucher 2 -->
+          <div class="coupon-card" data-voucher-id="sessao-massagem">
+            <div>
+              <div class="coupon-top">
+                <span>Cupom Nº 02</span>
+                <span>✂️ Vale Oficial</span>
+              </div>
+              <h3 class="coupon-name">Sessão de Massagem</h3>
+              <p class="coupon-desc">
+                30 minutos de massagem relaxante nas costas, ombros ou pés — sem pressa e sem reclamar!
+              </p>
+            </div>
+            <div class="coupon-action">
+              <button class="btn-redeem" onclick="redeemCoupon('sessao-massagem', this, event)">
+                Resgatar Cupom
+              </button>
+            </div>
+          </div>
+
+          <!-- Voucher 3 -->
+          <div class="coupon-card" data-voucher-id="controle-remoto">
+            <div>
+              <div class="coupon-top">
+                <span>Cupom Nº 03</span>
+                <span>✂️ Vale Oficial</span>
+              </div>
+              <h3 class="coupon-name">Controle Remoto é Seu</h3>
+              <p class="coupon-desc">
+                Noite de cinema em casa com o filme ou série que você escolher — e eu assisto junto até o final.
+              </p>
+            </div>
+            <div class="coupon-action">
+              <button class="btn-redeem" onclick="redeemCoupon('controle-remoto', this, event)">
+                Resgatar Cupom
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         RODAPÉ DO JORNAL
+         ====================================================================== -->
+    <footer class="newspaper-footer">
+      <p><strong>O DIÁRIO OFICIAL DO NOSSO AMOR</strong> • Impresso digitalmente com carinho para Ises Dias.</p>
+      <p>12 de Dezembro de 2026 • Todos os direitos reservados ao coração da aniversariante.</p>
+      <button class="reset-link" onclick="resetAllCoupons()">Resetar cupons (modo teste)</button>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. FALLBACK ELEGANTE PARA AS FOTOS (foto1.jpg e foto2.jpg)
+       ======================================================================== */
+    function handleImageFallback(imgElement, fileName, label) {
+      const container = imgElement.parentElement;
+      container.innerHTML = `
+        <div class="photo-fallback">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9E2A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px;">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 4px;">
+            [ ${label} ]
+          </div>
+          <div style="font-family: 'Courier Prime', monospace; font-size: 0.8rem; color: #4A4741;">
+            Salve sua foto como <strong>${fileName}</strong> na mesma pasta deste arquivo
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       2. PLAYER DE ÁUDIO (TOCA 'musica.mp3' OU MELODIA ROMÂNTICA SINTETIZADA)
+       ======================================================================== */
+    const audioEl = document.getElementById('bg-music');
+    const playBtn = document.getElementById('music-toggle-btn');
+    const soundBars = document.getElementById('sound-bars');
+    const vinylDisc = document.getElementById('vinyl-disc');
+    const statusText = document.getElementById('audio-status-text');
+
+    let isPlaying = false;
+    let usingSynthFallback = false;
+    let audioCtx = null;
+    let synthTimer = null;
+
+    // Melodia suave de caixinha de música ("Parabéns" / tema romântico) via Web Audio API
+    // Acionada automaticamente se 'musica.mp3' ainda não existir na pasta
+    const melodyNotes = [
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 293.66, dur: 0.70 }, // D4
+      { freq: 261.63, dur: 0.70 }, // C4
+      { freq: 349.23, dur: 0.70 }, // F4
+      { freq: 329.63, dur: 1.20 }, // E4
+
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 293.66, dur: 0.70 }, // D4
+      { freq: 261.63, dur: 0.70 }, // C4
+      { freq: 392.00, dur: 0.70 }, // G4
+      { freq: 349.23, dur: 1.20 }, // F4
+
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 261.63, dur: 0.35 }, // C4
+      { freq: 523.25, dur: 0.70 }, // C5
+      { freq: 440.00, dur: 0.70 }, // A4
+      { freq: 349.23, dur: 0.65 }, // F4
+      { freq: 329.63, dur: 0.65 }, // E4
+      { freq: 293.66, dur: 1.20 }, // D4
+
+      { freq: 466.16, dur: 0.35 }, // Bb4
+      { freq: 466.16, dur: 0.35 }, // Bb4
+      { freq: 440.00, dur: 0.70 }, // A4
+      { freq: 349.23, dur: 0.70 }, // F4
+      { freq: 392.00, dur: 0.70 }, // G4
+      { freq: 349.23, dur: 1.40 }  // F4
+    ];
+
+    let noteIndex = 0;
+
+    function startSynthMusicBox() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      usingSynthFallback = true;
+      noteIndex = 0;
+
+      function playNextNote() {
+        if (!isPlaying || !usingSynthFallback) return;
+
+        const note = melodyNotes[noteIndex];
+        const now = audioCtx.currentTime;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.freq, now);
+
+        // Envelope suave de caixinha de música
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + note.dur * 1.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + note.dur * 1.2);
+
+        noteIndex = (noteIndex + 1) % melodyNotes.length;
+        synthTimer = setTimeout(playNextNote, note.dur * 1000);
+      }
+
+      playNextNote();
+    }
+
+    function stopSynthMusicBox() {
+      if (synthTimer) {
+        clearTimeout(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function updatePlayerUI(playing, isFallback = false) {
+      isPlaying = playing;
+      if (playing) {
+        playBtn.innerHTML = '⏸ Pausar Música';
+        soundBars.classList.add('playing');
+        vinylDisc.classList.add('vinyl-spinning');
+        statusText.textContent = isFallback
+          ? 'Caixinha de Música Especial • Tocando agora'
+          : 'Serenata Especial para Ises Dias • Tocando agora';
+      } else {
+        playBtn.innerHTML = '▶ Tocar Música Especial';
+        soundBars.classList.remove('playing');
+        vinylDisc.classList.remove('vinyl-spinning');
+        statusText.textContent = 'Serenata Especial para Ises Dias';
+      }
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        audioEl.pause();
+        stopSynthMusicBox();
+        updatePlayerUI(false);
+        return;
+      }
+
+      // Tenta tocar 'musica.mp3'; se não houver arquivo MP3, aciona a caixinha de música automática
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            usingSynthFallback = false;
+            updatePlayerUI(true, false);
+          })
+          .catch(() => {
+            startSynthMusicBox();
+            updatePlayerUI(true, true);
+          });
+      } else {
+        startSynthMusicBox();
+        updatePlayerUI(true, true);
+      }
+    }
+
+    /* ========================================================================
+       3. CUPONS INTERATIVOS COM PERSISTÊNCIA NO LOCALSTORAGE + CONFETES
+       ======================================================================== */
+    const STORAGE_KEY = 'ises_dias_cupons_2026';
+
+    function getRedeemedList() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRedeemedList(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Ignora caso o navegador bloqueie storage
+      }
+    }
+
+    function applyStampedVisual(actionContainer) {
+      actionContainer.innerHTML = `
+        <div class="stamped-seal">
+          RESGATADO ✓
+        </div>
+      `;
+    }
+
+    function redeemCoupon(voucherId, btnElement, event) {
+      const redeemed = getRedeemedList();
+      if (!redeemed.includes(voucherId)) {
+        redeemed.push(voucherId);
+        saveRedeemedList(redeemed);
+      }
+
+      const actionContainer = btnElement.parentElement;
+      applyStampedVisual(actionContainer);
+      launchConfetti(event);
+    }
+
+    function restoreSavedCoupons() {
+      const redeemed = getRedeemedList();
+      redeemed.forEach(id => {
+        const card = document.querySelector(`.coupon-card[data-voucher-id="${id}"]`);
+        if (card) {
+          const actionContainer = card.querySelector('.coupon-action');
+          if (actionContainer) {
+            applyStampedVisual(actionContainer);
+          }
+        }
+      });
+    }
+
+    function resetAllCoupons() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+
+      document.querySelectorAll('.coupon-card').forEach(card => {
+        const id = card.getAttribute('data-voucher-id');
+        const actionContainer = card.querySelector('.coupon-action');
+        if (actionContainer) {
+          actionContainer.innerHTML = `
+            <button class="btn-redeem" onclick="redeemCoupon('${id}', this, event)">
+              Resgatar Cupom
+            </button>
+          `;
+        }
+      });
+    }
+
+    /* ========================================================================
+       4. EXPLOSÃO DE CONFETES (BORDÔ & DOURADO EDITORIAL)
+       ======================================================================== */
+    function launchConfetti(event) {
+      const palette = ['#9E2A2B', '#B8860B', '#D4AF37', '#1A1A1A', '#C85A53'];
+      const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      const originY = event && event.clientY ? event.clientY : window.innerHeight / 2;
+
+      for (let i = 0; i < 32; i++) {
+        const bit = document.createElement('div');
+        bit.className = 'confetti-bit';
+        bit.style.left = `${originX}px`;
+        bit.style.top = `${originY}px`;
+        bit.style.backgroundColor = palette[Math.floor(Math.random() * palette.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 55 + Math.random() * 145;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed + 90;
+
+        bit.style.setProperty('--dx', `${dx}px`);
+        bit.style.setProperty('--dy', `${dy}px`);
+
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 2200);
+      }
+    }
+
+    // Restaura o estado dos cupons já resgatados ao carregar a página
+    document.addEventListener('DOMContentLoaded', restoreSavedCoupons);
+  </script>
+</body>
+</html>
